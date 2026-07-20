@@ -1,0 +1,46 @@
+<header class="header">
+
+  <div class="logo">
+    Sensei
+  </div>
+
+  <nav class="menu">
+
+    <a routerLink="/">
+      Home
+    </a>
+
+    <a routerLink="/users">
+      Users
+    </a>
+    
+    <button mat-button [matMenuTriggerFor]="practiceMenu"  class="account-button">
+      Practice now for free ▾
+    </button>
+    <mat-menu #practiceMenu="matMenu">
+
+      <button mat-menu-item routerLink="/practice">
+        Practice now!
+      </button>
+
+      <button mat-menu-item>
+        Subscribed
+      </button>
+
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="accountMenu"  class="account-button">
+      Account ▾
+    </button>
+    <mat-menu #accountMenu="matMenu">
+      <button mat-menu-item (click)="openLogin()">
+        Login
+      </button>
+      <button mat-menu-item (click)="openRegister()">
+        Register
+      </button>
+    </mat-menu>
+
+  </nav>
+
+</header>

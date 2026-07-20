@@ -1,0 +1,23 @@
+<div class="question-card">
+
+    <h3>
+
+        {{question.question}}
+
+    </h3>
+
+    @for(answer of question.answers; track answer){
+
+        <label>
+
+            <input
+                type="radio"
+                [name]="question.question">
+
+            {{answer}}
+
+        </label>
+
+    }
+
+</div>

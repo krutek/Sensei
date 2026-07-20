@@ -1,0 +1,21 @@
+<div class="practice-container">
+
+  @for (item of practices; track item.title) {
+
+<div 
+  class="practice-card"
+  [routerLink]="['/practice', item.id]">
+
+      <h3>
+        {{ item.title }}
+      </h3>
+
+      <p>
+        {{ item.description }}
+      </p>
+
+    </div>
+
+  }
+
+</div>

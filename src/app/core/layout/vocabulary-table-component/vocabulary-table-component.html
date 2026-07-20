@@ -1,0 +1,37 @@
+<h2>Vocabulary</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>Japanese</th>
+
+            <th>English</th>
+
+            <th>Polish</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @for(word of words; track word.japanese){
+
+            <tr>
+
+                <td>{{word.japanese}}</td>
+
+                <td>{{word.english}}</td>
+
+                <td>{{word.polish}}</td>
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>
