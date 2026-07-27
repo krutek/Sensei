@@ -1,0 +1,12 @@
+<p class="register-header">Register now!</p>
+
+<div class="register-container">
+
+  <input type="email" placeholder="Email" [(ngModel)]="email" />
+  <input type="text" placeholder="Username" [(ngModel)]="username" />
+  <input type="password" placeholder="Password" [(ngModel)]="password" />
+  <input type="date" placeholder="Birthdate" [(ngModel)]="birthdate" />
+
+  <button class="register-button" (click)="register()">Register</button>
+
+</div>
