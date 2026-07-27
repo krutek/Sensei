@@ -1,5 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth.service';
+import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-login-component',
@@ -9,11 +11,17 @@ import { FormsModule } from '@angular/forms';
 })
 export class LoginComponent {
 
+  private readonly authService = inject(AuthService);
+  private dialogRef = inject(MatDialogRef<LoginComponent>);
   public email: string = '';
   public password: string = '';
 //ng g c core/layout/register-component
   login() {
-  console.log('Email:', this.email);
+    const fakeToken = 'test-token';
+    this.authService.login(fakeToken, { email: this.email } as any);
+    console.log('Zalogowano');
+    this.dialogRef.close(true);
+    //this.authService.logout();
   }
 }
 
