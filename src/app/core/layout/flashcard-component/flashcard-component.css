@@ -2,9 +2,12 @@ body {
     margin: 0;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 16px;
 }
+
 .flashcard-container {
     width: 300px;
     min-height: 200px;
@@ -13,7 +16,14 @@ body {
     border-radius: 12px;
     background: #fff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* środek pionowo */
+    align-items: center;     /* środek poziomo */
+    text-align: center;
 }
+
 button {
     width: 340px;
     min-height: 40px;
@@ -22,4 +32,7 @@ button {
     background-color: #007bff;
     color: white;
     cursor: pointer;
+}
+.flashcard-container h2 {
+    margin: 8px 0;
 }
