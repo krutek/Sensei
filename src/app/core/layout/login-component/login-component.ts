@@ -17,11 +17,13 @@ export class LoginComponent {
   public password: string = '';
 //ng g c core/layout/register-component
   login() {
-    const fakeToken = 'test-token';
-    this.authService.login(fakeToken, { email: this.email } as any);
-    console.log('Zalogowano');
-    this.dialogRef.close(true);
-    //this.authService.logout();
+
+    this.authService.logout();
+    //const fakeToken = 'test-token';
+    //this.authService.login(fakeToken, { email: this.email } as any);
+    //console.log('Zalogowano');
+    //this.dialogRef.close(true);
+ 
   }
 }
 
