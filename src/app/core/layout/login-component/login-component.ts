@@ -15,14 +15,20 @@ export class LoginComponent {
   private dialogRef = inject(MatDialogRef<LoginComponent>);
   public email: string = '';
   public password: string = '';
-//ng g c core/layout/register-component
+
   login() {
 
-    this.authService.logout();
-    //const fakeToken = 'test-token';
-    //this.authService.login(fakeToken, { email: this.email } as any);
-    //console.log('Zalogowano');
-    //this.dialogRef.close(true);
+    this.authService.login({ email: this.email, password: this.password }).subscribe({
+      next: (response) => {
+        console.log('Zalogowano');
+        console.log(response);
+        this.dialogRef.close(true);
+      },
+      error: (error) => {
+        console.error('Błąd logowania:', error);
+      }
+    });
+
  
   }
 }
