@@ -1,4 +1,4 @@
 export interface LoginResponse  {
-    username: string;
-    password: string;
+    accessToken: string;
+    refreshToken: string;
 }

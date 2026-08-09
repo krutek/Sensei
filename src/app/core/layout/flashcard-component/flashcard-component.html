@@ -2,11 +2,14 @@
         <h3>Login for more!</h3>
 
     <div class="flashcard-container">
-        <h2>{{randomFlashcard?.japaneseWord }}</h2>
-        <h2>{{randomFlashcard?.englishWord }}</h2>
-        <h2>{{randomFlashcard?.polishWord }}</h2>
+        
+          <h2>{{flashcard?.japanese}}</h2>
+          <h2 *ngIf="displayAnswer">{{flashcard?.answer}}</h2>
+        
+
+        <button class="flashcard-show-answer-button" (click)="showAnswer()">Show Answer</button>
     </div>
-        <button (click)="randomFlashCard()">
+        <button class="flashcard-show-random-button" (click)="randomFlashcard()">
             Show Random Flashcard
         </button>
 </body>

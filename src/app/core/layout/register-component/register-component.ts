@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { User } from '../../models/user';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RegisterRequest } from '../../models/auth/register-request.model';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-register-component',
@@ -10,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class RegisterComponent {
 
+  private readonly authService = inject(AuthService);
   public email: string = '';
   public password: string = '';
   public username: string = '';
@@ -17,14 +19,20 @@ export class RegisterComponent {
 
   register()
   {
-    const user: User = {
-      username: this.username,
-      email: this.email,
-      password: this.password,
-      birthdate: this.birthdate,
-    };
-  }
+  const request: RegisterRequest = {
+  firstName: this.username,
+  lastName: this.username,
+  email: this.email,
+  password: this.password };
 
-
-
+  this.authService.register(request).subscribe({
+    next: response => {
+      console.log('Zarejestrowano');
+      console.log(response);
+    },
+    error: error => {
+      console.error(error);
+    }
+  });
+}
 }

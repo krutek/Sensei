@@ -23,8 +23,17 @@ body {
     align-items: center;     /* środek poziomo */
     text-align: center;
 }
-
-button {
+.flashcard-show-answer-button {
+    width: 100%;
+    min-height: 40px;
+    margin-top: auto;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+}
+.flashcard-show-random-button {
     width: 340px;
     min-height: 40px;
     border-radius: 5px;
