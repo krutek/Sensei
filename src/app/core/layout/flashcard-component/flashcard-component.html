@@ -1,15 +1,22 @@
 <body>
-        <h3>Login for more!</h3>
+  <h3>Login for more!</h3>
+  <label for="flashcardTypeId">Flashcard Type:</label>
+  <select id="flashcardTypeId" name="flashcardTypeId">
+    <option value="">-- Please choose an option --</option>
 
-    <div class="flashcard-container">
-        
-          <h2>{{flashcard?.japanese}}</h2>
-          <h2 *ngIf="displayAnswer">{{flashcard?.answer}}</h2>
-        
+    <option *ngFor="let type of flashcardTypes" [value]="type.flashcardTypeId">
+      {{ type.flashcardTypeName }}
+    </option>
+  </select>
 
-        <button class="flashcard-show-answer-button" (click)="showAnswer()">Show Answer</button>
-    </div>
-        <button class="flashcard-show-random-button" (click)="randomFlashcard()">
-            Show Random Flashcard
-        </button>
+  <div class="flashcard-container">
+    <h2>{{ flashcard?.japanese }}</h2>
+    <h2 *ngIf="displayAnswer">{{ flashcard?.answer }}</h2>
+    <h2>{{ flashcard?.flashcardTypeId }}</h2>
+
+    <button class="flashcard-show-answer-button" (click)="showAnswer()">Show Answer</button>
+  </div>
+  <button class="flashcard-show-random-button" (click)="randomFlashcard()">
+    Show Random Flashcard
+  </button>
 </body>
