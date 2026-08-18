@@ -1,5 +1,4 @@
 .header {
-
   height: 64px;
 
   display: flex;
@@ -12,35 +11,26 @@
 
   color: white;
 
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-
 .logo {
-
   font-size: 22px;
 
   font-weight: 700;
-
 }
 
-
 .menu {
-
-  margin-left: auto;   
+  margin-left: auto;
 
   display: flex;
 
   align-items: center;
 
   gap: 10px;
-
 }
 
-
 .menu a {
-
   color: #e5e7eb;
 
   text-decoration: none;
@@ -48,23 +38,16 @@
   padding: 8px 14px;
 
   border-radius: 8px;
-
 }
-
 
 .menu a:hover {
-
-  background: rgba(255,255,255,0.12);
-
+  background: rgba(255, 255, 255, 0.12);
 }
 
-
 .account-button {
-
   color: white !important;
 
   border-radius: 8px;
-
 }
 
 .menu {
@@ -72,4 +55,41 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 30px;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: transparent;
+  color: #e5e7eb;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  padding: 6px 12px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.language-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.language-button:active {
+  transform: scale(0.96);
 }

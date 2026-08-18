@@ -1,53 +1,38 @@
 <header class="header">
+  <div class="logo">Sensei</div>
+  <div class="language-switcher">
+    <button class="language-button" (click)="changeLanguage('pl')">
+      <span>{{ 'HEADER.POLISH' | translate }}</span>
+    </button>
 
-  <div class="logo">
-    Sensei
+    <button class="language-button" (click)="changeLanguage('en')">
+      <span>{{ 'HEADER.ENGLISH' | translate }}</span>
+    </button>
   </div>
 
   <nav class="menu">
+    <a routerLink="/"> {{ 'HEADER.HOME' | translate }} </a>
 
-    <a routerLink="/">
-      Home
-    </a>
+    <a routerLink="/users"> {{ 'HEADER.USERS' | translate }} </a>
 
-    <a routerLink="/users">
-      Users
-    </a>
-    
-    <button mat-button [matMenuTriggerFor]="practiceMenu"  class="account-button">
-      Practice now for free ▾
+    <button mat-button [matMenuTriggerFor]="practiceMenu" class="account-button">
+      {{ 'HEADER.PRACTICE_NOW_FREE' | translate }} ▾
     </button>
     <mat-menu #practiceMenu="matMenu">
+      <button mat-menu-item routerLink="">{{ 'HEADER.PRACTICE_NOW' | translate }}</button>
 
-      <button mat-menu-item routerLink="">
-        Practice now!
-      </button>
+      <button mat-menu-item routerLink="/flashcards">{{ 'HEADER.FLASHCARDS' | translate }}</button>
 
-      <button mat-menu-item routerLink="/flashcards">
-        Flashcards
-      </button>
-
-      <button mat-menu-item>
-        Subscribed
-      </button>
-
+      <button mat-menu-item>{{ 'HEADER.SUBSCRIBED' | translate }}</button>
     </mat-menu>
 
-    <button mat-button [matMenuTriggerFor]="accountMenu"  class="account-button">
-      Account ▾
+    <button mat-button [matMenuTriggerFor]="accountMenu" class="account-button">
+      {{ 'HEADER.ACCOUNT' | translate }} ▾
     </button>
     <mat-menu #accountMenu="matMenu">
-      <button mat-menu-item (click)="openLogin()">
-        Login
-      </button>
-      <button mat-menu-item (click)="openRegister()">
-        Register
-      </button>
-      <button mat-menu-item routerLink="/user-account">
-        Account
-      </button>
+      <button mat-menu-item (click)="openLogin()">{{ 'HEADER.LOGIN' | translate }}</button>
+      <button mat-menu-item (click)="openRegister()">{{ 'HEADER.REGISTER' | translate }}</button>
+      <button mat-menu-item routerLink="/user-account">{{ 'HEADER.ACCOUNT' | translate }}</button>
     </mat-menu>
-
   </nav>
-
 </header>
